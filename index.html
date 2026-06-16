@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CCSubs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">
+        <img src="logomymelody.png" alt="My Melody logo" class="brand-logo" />
+        <span class="brand-text">CCSubs</span>
+  </div>
+  <div class="controls">
+    <input id="apiKey" type="text" placeholder="Groq API Key (gsk_...)" aria-label="Groq API Key" />
+    
+    <select id="targetLang" aria-label="Idioma de destino">
+      <option value="pt">Português (pt)</option>
+      <option value="en">English (en)</option>
+      <option value="es">Español (es)</option>
+      <option value="fr">Français (fr)</option>
+    </select>
+  </div>
+</header>
+
+    <main>
+      <div class="left">
+        <label class="filebox">
+          <input id="fileInput" type="file" accept="video/*" />
+          Enviar vídeo
+        </label>
+
+        <video id="video" controls playsinline></video>
+
+        <div class="actions">
+          <button id="startBtn">Transcrever & Traduzir</button>
+          <button id="downloadBtn" disabled>Baixar SRT</button>
+        </div>
+
+        <div class="status" id="status">Pronto</div>
+      </div>
+
+      <div class="right">
+        <h3>Transcrição (orig.)</h3>
+        <textarea id="transcript" readonly></textarea>
+
+        <h3>Tradução</h3>
+        <textarea id="translation" readonly></textarea>
+      </div>
+    </main>
+
+    <footer>
+      <small>CCSubs — interface cinza escuro com detalhes rosa claro</small>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
